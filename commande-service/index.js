@@ -1,6 +1,6 @@
 const express = require("express");
 const app = express();
-const PORT = 4001; // تأكد باللي هاد البور هو لي فـ docker-compose
+const PORT = 4001; 
 const mongoose = require("mongoose");
 const Commande = require("./commande");
 const axios = require('axios');
@@ -11,7 +11,7 @@ mongoose.set('strictQuery', true);
 
 async function connectDB() {
     try {
-        // ممتاز، استعملتي اسم السيرفيس "mongodb"
+        
         await mongoose.connect("mongodb://mongodb:27017/commande-db");
         console.log("Commande-Service DB Connected");
     } catch (err) {
@@ -22,7 +22,7 @@ async function connectDB() {
 
 function prixTotal(produits) {
     let total = 0;
-    // تأكد أن محصولات (produits) مصفوفة (array)
+    
     if (Array.isArray(produits)) {
         for (let t = 0; t < produits.length; ++t) {
             total += produits[t].prix;
@@ -34,7 +34,7 @@ function prixTotal(produits) {
 
 async function httpRequest(ids) {
     try {
-        // ⚠️ مهم جداً: استعمل اسم السيرفيس "produit-service" ماشي localhost
+
         const URL = "http://produit-service:4000/produit/acheter"; 
         const response = await axios.post(URL, { ids: ids }, {
             headers: { 'Content-Type': 'application/json' }

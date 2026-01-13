@@ -1,12 +1,12 @@
 const express = require("express");
 const app = express();
-const PORT = 4002; // تأكد أن هاد البور هو لي محدد فـ docker-compose
+const PORT = 4002; 
 const mongoose = require("mongoose");
 const Utilisateur = require("./Utilisateur");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 
-// Middleware لقراءة JSON
+
 app.use(express.json());
 
 mongoose.set('strictQuery', true);
@@ -21,7 +21,7 @@ async function connectDB() {
     }
 }
 
-// Route: Register
+
 app.post('/auth/register', async (req, res) => {
     const { nom, email, mot_passe } = req.body;
 
@@ -31,7 +31,7 @@ app.post('/auth/register', async (req, res) => {
             return res.status(400).json({ message: "Cet utilisateur existe déjà" });
         }
 
-        // تشفير كلمة المرور بـ await
+        
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(mot_passe, salt);
 
@@ -49,7 +49,7 @@ app.post('/auth/register', async (req, res) => {
     }
 });
 
-// Route: Login
+
 app.post("/auth/login", async (req, res) => {
     const { email, mot_passe } = req.body;
 
@@ -69,7 +69,7 @@ app.post("/auth/login", async (req, res) => {
             nom: utilisateur.nom 
         };
 
-        // توقيع الـ Token
+        
         jwt.sign(payload, "secret", { expiresIn: "1h" }, (err, token) => {
             if (err) throw err;
             res.json({ token: token });
@@ -80,9 +80,9 @@ app.post("/auth/login", async (req, res) => {
     }
 });
 
-// تشغيل السيرفر بعد الاتصال بالقاعدة
+
 connectDB().then(() => {
     app.listen(PORT, () => {
-        console.log(`Auth-service running at ${PORT}`); // ✅ تم تصحيح الـ Backticks
+        console.log(`Auth-service running at ${PORT}`); 
     });
 });

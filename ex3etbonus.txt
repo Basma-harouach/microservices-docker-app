@@ -1,0 +1,16 @@
+Exercice 3 : Commande Docker 
+1_docker-compose build
+2_docker-compose up -d
+3_docker ps
+4_docker-compose down
+
+bonus:
+1_Lancement unique : Il permet de démarrer l'ensemble des services (bases de données, microservices, front-end) 
+avec une seule commande (docker-compose up) au lieu de configurer chaque conteneur manuellement.
+
+2_Service Discovery (Réseautage) : Il crée automatiquement un réseau interne où les services
+ peuvent communiquer entre eux en utilisant simplement leurs noms (ex: http://auth-service:3000) 
+ au lieu d'adresses IP variables.
+ 
+ 3_Gestion des dépendances : Il permet de définir l'ordre de démarrage des services
+  (ex: démarrer la base de données avant le microservice) via l'instruction depends_on.
