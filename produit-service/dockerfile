@@ -1,0 +1,7 @@
+FROM node:18
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+# تأكد بلي هاد السمية هي نفس سمية الملف اللي عندك فالمجلد
+CMD ["node", "index.js"]
